@@ -1,0 +1,9 @@
+
+DELIMITER //
+CREATE TRIGGER DriverBusy
+AFTER INSERT ON Rides
+FOR EACH ROW
+BEGIN
+UPDATE Drivers SET status='Busy' WHERE driver_id=NEW.driver_id;
+END //
+DELIMITER ;
